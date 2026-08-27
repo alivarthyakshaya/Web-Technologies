@@ -1,0 +1,85 @@
+<html>
+<head>
+ <style>
+ fieldset {
+ background-color: #eeeeee;
+ padding: 20px;
+ border-radius: 5px;
+ }
+ legend {
+ background-color: gray;
+ color: white;
+ padding: 5px 10px;
+ border-radius: 3px;
+ }
+ input, select {
+ margin: 5px;
+ padding: 5px;
+ }
+ table {
+ width: 100%;
+ }
+ th, td {
+ padding: 10px;
+ text-align: left; } Page No: 10
+ </style>
+</head>
+<body style="background-color: aqua;">
+ <h1>REGISTRATION FORM</h1>
+ <form method="post" action="s2.html">
+ <fieldset>
+ <legend>Sign-Up</legend>
+ <table>
+ <tr>
+ <th>Name</th>
+ <td><input type="text" placeholder="Enter your name" required></td>
+ </tr>
+ <tr>
+ <th>Gender</th>
+ <td>
+ <input type="radio" name="gender" value="male" required> Male<br>
+ <input type="radio" name="gender" value="female" required> Female<br>
+ <input type="radio" name="gender" value="other" required> Other<br>
+ </td>
+ </tr>
+ <tr>
+ <th>Languages Known</th>
+ <td><input type="text" placeholder="Enter the languages you know" required>
+ </td>
+ </tr>
+ <tr>
+ <th>Email</th>
+ <td><input type="email" placeholder="Enter your email" required></td>
+ </tr> <tr> Page No: 11
+ <th>Mobile Number</th>
+ <td><input type="tel" placeholder="Enter contact number"
+pattern="[0-9]{10}" required></td>
+ </tr>
+ <tr>
+ <th>Address</th>
+ <td><input type="text" placeholder="Enter your address" required></td>
+ </tr>
+ <tr>
+ <th>Job Location</th>
+ <td>
+ <select required>
+ <option value="">Select one</option>
+ <option value="HYDERABAD">Hyderabad</option>
+ <option value="BANGALORE">Bangalore</option>
+ <option value="DELHI">Delhi</option>
+ <option value="MUMBAI">Mumbai</option>
+ </select>
+ </td>
+ </tr>
+ <tr>
+ <th>CV</th>
+ <td><input type="file" name="filename" required></td>
+ </tr>
+ </table>
+ <br>
+ <input type="reset" value="Clear">
+ <input type="submit" value="Submit">
+ </fieldset> Page No: 12
+ </form>
+</body>
+</html>

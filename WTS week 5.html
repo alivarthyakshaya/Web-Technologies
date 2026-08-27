@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <title>User Validation</title>
+ <style>
+ legend {
+ display: block;
+ padding-left: 2px;
+ padding-right: 2px;
+ border: none;
+ }
+ input[type="text"], input[type="password"], input[type="email"] {
+ width: 100%;
+ padding: 8px;
+ margin: 5px 0;
+ border: 1px solid #ccc;
+ border-radius: 4px;
+ box-sizing: border-box;
+ }
+ input[type="text"].error, input[type="password"].error, input[type="email"].error {
+ border: 2px solid red;
+ }
+ input[type="submit"] {
+ background-color: #4CAF50; Page No: 17
+
+ color: white;
+ padding: 10px 20px;
+ margin-top: 10px;
+ border: none;
+ border-radius: 4px;
+ cursor: pointer;
+ }
+ </style>
+ <script type="text/javascript">
+ function validate() {
+ var fn = document.getElementById("fn");
+ var fname = fn.value;
+ var ln = document.getElementById("ln");
+ var lname = ln.value;
+ var un = document.getElementById("un");
+ var uname = un.value;
+ var pwd = document.getElementById("pwd");
+ var pass = pwd.value;
+ var cpwd = document.getElementById("cpwd");
+ var cpass = cpwd.value;
+ var em = document.getElementById("e");
+ var email = em.value;
+ var m = document.getElementById("ph");
+ var mobile = m.value;
+ var fre = /^[A-Za-z]+$/;
+ var lre = /^[A-Za-z]+$/;
+ var unre = /^[a-zA-Z]+[0-9a-zA-Z._]*$/;
+ var ere = /^[a-zA-Z]+([\._]?\w+)*@\w+([\._]?\w+)*(\.\w{2,3})+$/;
+ var mre = /^[6-9][0-9]{9}$/; Page No: 18
+ var pwdre = /^(?=.{8,})(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).*$/;
+ function showError(element, message) {
+ element.classList.add("error");
+ element.value = '';
+ element.placeholder = message;
+ return false;
+ }
+ if (!fre.test(fname)) return showError(fn, "Invalid Firstname");
+ if (!lre.test(lname)) return showError(ln, "Invalid Lastname");
+ if (!unre.test(uname)) return showError(un, "Invalid Username");
+ if (!ere.test(email)) return showError(em, "Invalid Email");
+ if (!pwdre.test(pass)) return showError(pwd, "Invalid Password");
+ if (cpass !== pass) return showError(cpwd, "Passwords do not match");
+ if (!mre.test(mobile)) return showError(m, "Invalid Mobile Number");
+ alert("Registration Successful!");
+ return true;
+ }
+ </script>
+</head>
+<body bgcolor="cyan">
+ <center>
+ <h1>Email Registration</h1>
+ <form onsubmit="return validate()">
+ <fieldset style="width:300px">
+ <legend>Registration Form</legend>
+ <table>
+ <tr>
+ <td><input type="text" id="fn" placeholder="Firstname" maxlength="10"></td>
+ </tr> Page No: 19
+ <tr>
+ <td><input type="text" id="ln" placeholder="Lastname" maxlength="10"></td>
+ </tr>
+ <tr>
+ <td><input type="text" id="un" placeholder="Username" maxlength="10"></td>
+ </tr>
+ <tr>
+ <td><input type="email" id="e" placeholder="Email"></td>
+ </tr>
+ <tr>
+ <td><input type="password" id="pwd" placeholder="Password"></td>
+ </tr>
+ <tr>
+ <td><input type="password" id="cpwd" placeholder="Confirm Password"></td>
+ </tr>
+ <tr>
+ <td><input type="text" id="ph" placeholder="Mobile"></td>
+ </tr>
+ <tr>
+ <td>
+ <label for="gender">Gender:</label>
+ <select id="gender">
+ <option value="male">Male</option>
+ <option value="female">Female</option>
+ <option value="others">Others</option>
+ </select>
+ </td>
+ </tr>
+ <tr> Page No: 20
+
+ <td><input type="submit" value="Create"></td>
+ </tr>
+ </table>
+ </fieldset>
+ </form>
+ </center>
+</body>
+</html>
